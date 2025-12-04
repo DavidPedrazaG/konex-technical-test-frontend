@@ -1,0 +1,26 @@
+<div class="layout-wrapper">
+  <div class="layout-topbar">
+    <div class="layout-topbar-logo">
+      <span>{{title}}</span>
+    </div>
+  </div>
+
+  <div class="layout-sidebar">
+    <div class="layout-menu-container">
+      <nav class="nav flex-column">
+        <a class="nav-link" *ngFor="let it of items" [routerLink]="it.routerLink"> 
+          <span [class]="it.icon" aria-hidden="true"></span>
+          {{ it.label }}
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="layout-main">
+    <div class="layout-content">
+      <router-outlet ngSkipHydration></router-outlet>
+    </div>
+  </div>
+</div>
+
+<app-toast-container></app-toast-container>

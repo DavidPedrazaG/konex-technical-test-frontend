@@ -1,0 +1,23 @@
+<div *ngIf="visible" class="card" style="width:450px;">
+  <div class="card-header">
+    Vender {{ medicine?.name || '' }}
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="quantity" class="form-label">Cantidad</label>
+        <input id="quantity" type="number" class="form-control" formControlName="quantity" [min]="minQuantity">
+        <div *ngIf="form.get('quantity')?.hasError('min')" class="text-danger">La cantidad no puede ser menor a {{minQuantity}}</div>
+        <div *ngIf="form.get('quantity')?.hasError('max')" class="text-danger">La cantidad no puede ser mayor a {{maxQuantity}}</div>
+      </div>
+
+      <div class="mb-2 fw-bold">Precio unitario: <span class="ms-2">{{medicine?.unitPrice | currency}}</span></div>
+      <div class="mb-3 fw-bold">Total: <span class="ms-2">{{total | currency}}</span></div>
+
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="onHide()">Cancelar</button>
+        <button type="submit" class="btn btn-success" [disabled]="form.invalid">Confirmar</button>
+      </div>
+    </form>
+  </div>
+</div>

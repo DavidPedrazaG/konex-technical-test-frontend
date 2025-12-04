@@ -1,0 +1,45 @@
+<div class="card">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Historial de Ventas</h2>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-3">
+      <label class="form-label">Fecha Inicio</label>
+      <input class="form-control" type="date" [(ngModel)]="startDate" (change)="onDateFilter()">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Fecha Fin</label>
+      <input class="form-control" type="date" [(ngModel)]="endDate" (change)="onDateFilter()">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn btn-link" type="button" (click)="clearFilters()">Limpiar</button>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Fecha y Hora</th>
+        <th>Medicamento</th>
+        <th>Laboratorio</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sale of sales">
+        <td>{{sale.dateTime | date:'dd/MM/yyyy HH:mm'}}</td>
+        <td>{{sale.medicine.name}}</td>
+        <td>{{sale.medicine.factoryLaboratory}}</td>
+        <td>{{sale.quantity}}</td>
+        <td>{{sale.unitPrice | currency}}</td>
+        <td>{{sale.totalPrice | currency}}</td>
+      </tr>
+      <tr *ngIf="!sales || sales.length === 0">
+        <td colspan="6">No se encontraron ventas</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
