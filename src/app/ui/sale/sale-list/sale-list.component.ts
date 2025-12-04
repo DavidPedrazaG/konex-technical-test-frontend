@@ -42,9 +42,9 @@ export class SaleListComponent implements OnInit {
     };
 
     this.saleService.getAll(page, this.rows, params.startDate, params.endDate).subscribe({
-      next: (page: Page<Sale>) => {
-        this.sales = page.content;
-        this.totalRecords = page.totalElements;
+      next: (page: Sale[]) => {
+        this.sales = page;
+        this.totalRecords = page.length;
         this.loading = false;
       },
       error: () => {

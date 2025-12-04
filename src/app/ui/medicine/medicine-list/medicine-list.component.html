@@ -35,7 +35,7 @@
         <td>{{medicine.unitPrice | currency}}</td>
         <td>
           <button class="btn btn-success btn-sm me-2" [disabled]="medicine.quantityInStock <= 0" (click)="sellMedicine(medicine)">Vender</button>
-          <a class="btn btn-warning btn-sm me-2" [routerLink]="['/medicines', medicine.id]">Editar</a>
+          <a class="btn btn-warning btn-sm me-2" [routerLink]="['/medicines/edit', medicine.id]">Editar</a>
           <button class="btn btn-danger btn-sm" (click)="confirmDelete(medicine)">Eliminar</button>
         </td>
       </tr>

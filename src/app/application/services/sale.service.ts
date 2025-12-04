@@ -12,12 +12,12 @@ export class SaleService {
 
   constructor(private apiService: ApiService) { }
 
-  getAll(page: number = 0, size: number = 10, startDate?: string, endDate?: string): Observable<Page<Sale>> {
+  getAll(page: number = 0, size: number = 10, startDate?: string, endDate?: string): Observable<Sale[]> {
     const params: any = { page: page.toString(), size: size.toString() };
     if (startDate) params.startDate = startDate;
     if (endDate) params.endDate = endDate;
     
-    return this.apiService.get<Page<Sale>>(`${this.endpoint}/get-all`);
+    return this.apiService.get<Sale[]>(`${this.endpoint}/get-all`);
   }
 
   create(medicineId: string, quantity: number): Observable<Sale> {
